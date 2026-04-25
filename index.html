@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>GIS Case Study | UHI Analysis</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+
+        <div class="layout">
+
+        <!-- Header -->
+        <div class="header">
+            <h1>GIS Based Urban Heat Island (UHI) Analysis Using NDVI & LST</h1>
+            <p><strong>Krishna Prasad Santra</strong> | GIS Analyst - Urban Planner</p>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h3>Navigation</h3>
+            <a href="#overview">Overview</a>
+            <a href="#objective">Objectives</a>
+            <a href="#data">Data Used</a>
+            <a href="#analysis">Key Analysis</a>
+            <a href="#methodology">Methodology</a>
+            <a href="#problems">Problems & Solutions</a>
+            <a href="#results">Results</a>
+            <a href="#tools">Tools & Technologies</a>
+            <a href="#maps">Map Outputs</a>
+            <a href="#insights">Planning Insights</a>
+            <a href="#recommendations">Recommendations</a>
+        </aside>
+
+        <!-- Content -->
+        <main class="main">
+
+        <section id="overview" class="section">
+            <h2>Project Overview</h2>
+            <p>
+            Rapid urbanization has significantly altered land surface characteristics, leading to increased surface temperatures in built-up areas. 
+            This phenomenon, known as the Urban Heat Island (UHI) effect, results in higher temperatures in cities compared to surrounding rural regions.
+            </p>
+            <p>
+            This study integrates Normalized Difference Vegetation Index (NDVI) and Land Surface Temperature (LST) to analyze spatial heat patterns and identify high-risk urban zones. 
+            The project aims to support sustainable urban planning through geospatial analysis.
+            </p>
+            <p><em>
+            This workflow has been applied across multiple urban and peri-urban projects
+            with varying geographic contexts.
+            </em></p>
+        </section>
+
+        <section id="objective" class="section">
+            <h2>Objectives</h2>
+            <ul>
+            <li>To assess vegetation distribution using NDVI</li>
+            <li>To derive and analyze land surface temperature patterns</li>
+            <li>To identify Urban Heat Island zones</li>
+            <li>To provide planning insights for climate-resilient urban development</li>
+            </ul>
+        </section>
+
+        <section id="data" class="section">
+            <h2>Data Used</h2>
+            <ul>
+            <li><b>Satellite Data:</b> Landsat 9 (Level-2 Surface Reflectance & Temperature)</li>
+            <li><b>Bands Used:</b> <br>
+                Red & NIR (for NDVI) <br>
+                Thermal Band (ST_B10 for LST)</li>
+            <li><b>Study Area Boundary:</b> Hyderabad City</li>
+            </ul>
+        </section>
+
+        <section id="analysis" class="section">
+            <h2>Key Analysis Performed</h2>
+            <ul>
+            <li>🌿 <b>NDVI Analysis:</b> <br>
+                Range: -0.163 to 0.494 <br>
+                Low values represent water bodies and built-up areas <br>
+                Moderate values indicate vegetation cover</li>
+            <li>🌡️ <b>LST Analysis:</b> <br>
+                Range: 9°C to 50°C <br>
+                Higher temperatures observed in urban/built-up zones <br>
+                Lower temperatures associated with vegetated areas and water bodies</li>
+            <li>🔥 <b>UHI Analysis:</b> <br>
+                Derived by integrating NDVI and LST <br>
+                Classified into: <br>
+                Low <br>
+                Moderate <br>
+                High <br>
+                Very High</li>
+            <li>👉 <b>Relationship between NDVI and LST:</b> <br>
+
+                Higher NDVI → Lower Temperature <br>
+                Lower NDVI → Higher Temperature</li>
+            </ul>
+        </section>
+
+        <section id="methodology" class="section">
+            <h2>Methodology</h2>
+            <ul>
+                <li>Downloaded Landsat 9 imagery</li>
+                <li>NDVI Calculation: NDVI = (NIR - Red) / (NIR + Red)</li>
+                <li>LST Derivation: Converted thermal band into temperature (°C)</li>
+                <li>Normalization: Standardized NDVI and LST values</li>
+                <li>UHI Index Calculation: Integrated NDVI and LST for UHI assessment</li>
+            </ul>
+        </section>
+
+        <section id="problems" class="section">
+            <h2>Real-World Problems & Solutions</h2>
+
+            <div class="problem-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Problem</th>
+                            <th>Description</th>
+                            <th>Solution</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td class="problem">🔥 Urban Heat Stress</td>
+                            <td>High temperatures in dense built-up areas increase health risks.</td>
+                            <td class="solution">Promote urban greening (parks, green roofs, roadside plantations)</td>
+                        </tr>
+
+                        <tr>
+                            <td class="problem">🌿 Loss of Vegetation</td>
+                            <td>Urban expansion reduces green cover, increasing heat retention.</td>
+                            <td class="solution">Implement land-use zoning regulations to preserve vegetation</td>
+                        </tr>
+
+                        <tr>
+                            <td class="problem">🏙️ Heat Concentration</td>
+                            <td>Concrete and asphalt surfaces absorb and retain heat.</td>
+                            <td class="solution">Adopt cool roofing materials and reflective surfaces</td>
+                        </tr>
+
+                        <tr>
+                            <td class="problem">📍 Uneven Temperature</td>
+                            <td>Some zones experience extreme localized heating.</td>
+                            <td class="solution">Use UHI maps for targeted micro-level planning interventions</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="results" class="section">
+            <h2>Results</h2>
+            <ul>
+            <li>High-risk settlements requiring immediate attention</li>
+            <li>Moderate-risk settlements with partial mitigation</li>
+            <li>Low-risk settlements for general planning guidance</li>
+            <li>Restricted / NoData zones (water bodies, hazardous areas)</li>
+            </ul>
+        </section>
+        <section id="tools" class="section">
+            <h2>Tools & Technologies</h2>
+            <ul>
+            <li>ArcGIS Pro (Spatial Analysis, Raster Processing)</li>
+            <li>Remote Sensing Techniques</li>
+            <li>Raster Calculator</li>
+            <li>Satellite Data Processing</li>
+            <li>Spatial Analyst tools</li>
+        </ul>
+        </section>
+
+        <section id="maps" class="section">
+            <h2>Map Outputs</h2>
+            <div class="gallery">
+            <img src="NDVI.jpg.jpeg" alt="NDVI Map" onclick="openImage(this.src)">
+            <img src="LST.jpg.jpeg" alt="LST Map" onclick="openImage(this.src)">
+            <img src="UHI.jpg.jpeg" alt="UHI Map" onclick="openImage(this.src)">
+            </div>
+        </section>
+
+        <section id="insights" class="section">
+            <h2>Planning Insights</h2>
+            <ul>
+            <li>Areas with low vegetation cover show high temperatures</li>
+            <li>Urban cores exhibit intense heat island effects</li>
+            <li>Peripheral regions with vegetation remain relatively cooler</li>
+            <li>UHI hotspots align with dense infrastructure zones</li>
+            </ul>
+        </section>
+
+        <section id="recommendations" class="section">
+            <h2>Planning Recommendations</h2>
+            <ul>
+                <li>Increase urban green cover in high-temperature zones</li>
+                <li>Integrate UHI analysis in city master planning</li>
+                <li>Promote sustainable building materials</li>
+                <li>Develop heat mitigation strategies for vulnerable areas</li>
+            </ul>
+
+            <p>
+                This study demonstrates the application of geospatial techniques in identifying urban heat patterns and provides 
+                actionable insights for sustainable and climate-resilient urban planning.
+            </p>
+        </section>
+
+
+        </main>
+        </div>
+
+        <div class="footer">
+            <p class="footer">&copy; 2026 | Made with <span style="color: red;">&hearts;</span> by Krishna | Geospatial and Urban Planning Portfolio</p>
+        </div>
+        <!-- Lightbox -->
+        <div id="lightbox" class="lightbox" onclick="closeImage()">
+            <span class="close">&times;</span>
+            <img id="lightbox-img">
+        </div>
+
+    <script src="app.js"></script>
+    </body>
+</html>
